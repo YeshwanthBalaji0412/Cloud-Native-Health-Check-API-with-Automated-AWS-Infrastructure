@@ -1,0 +1,17 @@
+[Unit]
+Description=CSYE6225 Web Application Service
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/node /opt/csye6225/webapp/src/app.js
+WorkingDirectory=/opt/csye6225/webapp
+Restart=always
+User=csye6225
+Group=csye6225
+EnvironmentFile=/opt/csye6225/webapp/.env
+StandardOutput=file:/var/log/csye6225.log
+StandardError=file:/var/log/csye6225_error.log
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
